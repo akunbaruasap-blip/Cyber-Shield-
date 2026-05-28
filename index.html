@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield | Portal Anti-Penipuan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <nav class="bg-indigo-600 p-4 shadow-lg text-white">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold">🛡️ CyberShield ID</h1>
+            <span class="text-sm bg-indigo-700 px-3 py-1 rounded-full">Database Komunitas</span>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-8 max-w-4xl">
+        
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 mb-8">
+            <h2 class="text-2xl font-bold mb-2">Cek Nomor / Rekening Penipu</h2>
+            <p class="text-sm text-slate-500 mb-4">Masukkan nomor WA atau nomor rekening untuk mendeteksi rekam jejak digital mereka.</p>
+            <div class="flex flex-col sm:flex-row gap-2">
+                <input type="text" id="searchBar" placeholder="Contoh: 08123456xxx atau 12345678" class="flex-1 p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                <button onclick="cariNomor()" class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition">Periksa Data</button>
+            </div>
+            <div id="searchResult" class="mt-4 hidden p-4 rounded-lg text-sm"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h3 class="font-bold text-lg mb-2 text-rose-600">🚨 Baru Saja Ditipu?</h3>
+                <ul class="list-disc ml-5 space-y-2 text-sm text-slate-600">
+                    <li>Screenshot semua ruang obrolan (jangan dihapus).</li>
+                    <li>Hubungi Call Center Bank/E-Wallet Anda untuk mengajukan pembekuan saldo penipu.</li>
+                    <li>Laporkan nomor rekeningnya ke situs resmi pemerintah di <span class="font-semibold text-indigo-600">CekRekening.id</span>.</li>
+                </ul>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+                <div>
+                    <h3 class="font-bold text-lg mb-2 text-indigo-600">✍️ Bantu Korban Lain</h3>
+                    <p class="text-sm text-slate-600 mb-4">Punya data penipu baru? Laporkan ke dalam database agar orang lain tidak mengalami hal yang sama.</p>
+                </div>
+                <button onclick="toggleModal()" class="w-full bg-slate-100 border border-slate-300 text-slate-700 py-2.5 rounded-lg font-semibold hover:bg-slate-200 transition">Buka Form Laporan</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="reportModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white p-6 rounded-2xl max-w-md w-full shadow-xl">
+            <h2 class="text-xl font-bold mb-2 text-slate-900">Laporkan Kasus Baru</h2>
+            <p class="text-xs text-slate-500 mb-4">Pastikan data yang dimasukkan benar dan terbukti menipu.</p>
+            
+            <label class="block text-sm font-semibold mb-1 text-slate-700">Nomor WA / Rekening Pelaku</label>
+            <input type="text" id="inputNomor" placeholder="Masukkan nomor tanpa spasi" class="w-full p-2.5 mb-3 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500">
+            
+            <label class="block text-sm font-semibold mb-1 text-slate-700">Kronologi Singkat</label>
+            <textarea id="inputKronologi" rows="4" placeholder="Contoh: Modus top up game, setelah transfer Rp140.000 langsung diblokir..." class="w-full p-2.5 mb-4 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            
+            <div class="flex justify-end gap-2 text-sm">
+                <button onclick="toggleModal()" class="px-4 py-2 border rounded-lg text-slate-600 hover:bg-slate-50">Batal</button>
+                <button onclick="kirimLaporan()" id="btnKirim" class="px-4 py-2 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700">Kirim Laporan</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
